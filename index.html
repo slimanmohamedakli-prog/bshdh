@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>US Dev | مطور ويب محترف</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #ec4899;
+            --accent: #06b6d4;
+            --dark: #0f172a;
+            --darker: #020617;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --success: #22c55e;
+            --warning: #f59e0b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', 'Poppins', sans-serif;
+            background: var(--darker);
+            color: var(--light);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(236, 72, 153, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(6, 182, 212, 0.1) 0%, transparent 40%);
+            animation: bgMove 20s ease-in-out infinite;
+        }
+
+        @keyframes bgMove {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(120deg); }
+            66% { transform: translate(-20px, 20px) rotate(240deg); }
+        }
+
+        /* Code Rain Effect */
+        .code-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            opacity: 0.05;
+            font-family: monospace;
+            font-size: 14px;
+            color: #00ff00;
+            overflow: hidden;
+            white-space: pre;
+            pointer-events: none;
+        }
+
+        /* Floating Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: float 15s infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 5px rgba(99, 102, 241, 0.5)); }
+            to { filter: drop-shadow(0 0 20px rgba(236, 72, 153, 0.5)); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .lang-selector {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .lang-btn {
+            padding: 0.4rem 0.8rem;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            background: transparent;
+            color: var(--light);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.85rem;
+        }
+
+        .lang-btn:hover, .lang-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6rem 5% 2rem;
+            position: relative;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 900px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.5rem;
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4); }
+            50% { box-shadow: 0 0 0 10px rgba(99, 102, 241, 0); }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% 200%;
+            animation: gradient 3s ease infinite;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--light);
+            border: 2px solid rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        /* Code Animation */
+        .code-window {
+            margin-top: 3rem;
+            background: rgba(15, 23, 42, 0.9);
+            border-radius: 15px;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            overflow: hidden;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .code-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem;
+            background: rgba(2, 6, 23, 0.8);
+            border-bottom: 1px solid rgba(99, 102, 241, 0.1);
+        }
+
+        .code-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .code-dot.red { background: #ff5f56; }
+        .code-dot.yellow { background: #ffbd2e; }
+        .code-dot.green { background: #27c93f; }
+
+        .code-body {
+            padding: 1.5rem;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+            text-align: left;
+            direction: ltr;
+        }
+
+        .code-line {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .line-number {
+            color: var(--gray);
+            min-width: 25px;
+            text-align: right;
+        }
+
+        .code-content {
+            color: #a5b4fc;
+        }
+
+        .code-keyword { color: #c084fc; }
+        .code-string { color: #86efac; }
+        .code-function { color: #60a5fa; }
+        .code-comment { color: #6b7280; }
+
+        .cursor {
+            display: inline-block;
+            width: 8px;
+            height: 18px;
+            background: var(--primary);
+            animation: blink 1s infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        /* Services Section */
+        .services {
+            padding: 5rem 5%;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .service-card:hover::before {
+            left: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.2);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            animation: iconFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        /* Skills Section */
+        .skills {
+            padding: 5rem 5%;
+            background: rgba(2, 6, 23, 0.5);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .skill-item {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .skill-item:hover {
+            transform: scale(1.05);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.2);
+        }
+
+        .skill-item i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .skill-item span {
+            display: block;
+            font-weight: 600;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 5rem 5%;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .contact-card {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: var(--light);
+            display: block;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 15px 35px rgba(99, 102, 241, 0.2);
+        }
+
+        .contact-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 1.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+
+        .contact-card.whatsapp .contact-icon { background: linear-gradient(135deg, #25d366, #128c7e); }
+        .contact-card.email .contact-icon { background: linear-gradient(135deg, #ea4335, #c5221f); }
+        .contact-card.phone .contact-icon { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); }
+        .contact-card.instagram .contact-icon { background: linear-gradient(135deg, #e4405f, #833ab4, #f77737); }
+
+        .contact-card h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-card p {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 2rem 5%;
+            text-align: center;
+            border-top: 1px solid rgba(99, 102, 241, 0.1);
+            background: rgba(2, 6, 23, 0.8);
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .dev-link {
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: color 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+        }
+
+        .dev-link:hover {
+            color: var(--primary);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .copyright {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Admin Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--dark);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalSlide 0.3s ease;
+        }
+
+        @keyframes modalSlide {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-header h2 {
+            font-size: 1.5rem;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--gray);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .modal-close:hover {
+            color: var(--light);
+        }
+
+        .password-input {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 10px;
+            color: var(--light);
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+
+        .password-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .btn-full {
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* Dashboard */
+        .dashboard {
+            display: none;
+        }
+
+        .dashboard.active {
+            display: block;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-card {
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 15px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        .visitors-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .visitor-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem;
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 10px;
+            margin-bottom: 0.5rem;
+            font-size: 0.85rem;
+        }
+
+        .visitor-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .visitor-location {
+            color: var(--gray);
+            font-size: 0.75rem;
+        }
+
+        .visitor-device {
+            padding: 0.2rem 0.5rem;
+            background: rgba(99, 102, 241, 0.2);
+            border-radius: 5px;
+            font-size: 0.75rem;
+        }
+
+        .clear-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #ef4444;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: all 0.3s;
+        }
+
+        .clear-btn:hover {
+            background: rgba(239, 68, 68, 0.3);
+        }
+
+        /* Error message */
+        .error-msg {
+            color: #ef4444;
+            text-align: center;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .error-msg.active {
+            display: block;
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .services-grid, .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Loading animation */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--darker);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-content {
+            text-align: center;
+        }
+
+        .loader-spinner {
+            width: 60px;
+            height: 60px;
+            border: 3px solid rgba(99, 102, 241, 0.2);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loader-text {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="loader-spinner"></div>
+            <div class="loader-text" data-ar="جاري التحميل..." data-en="Loading..." data-fr="Chargement...">جاري التحميل...</div>
+        </div>
+    </div>
+
+    <!-- Background Effects -->
+    <div class="bg-animation"></div>
+    <div class="code-rain" id="codeRain"></div>
+    <div class="particles" id="particles"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">US Dev</div>
+        <ul class="nav-links">
+            <li><a href="#home" data-ar="الرئيسية" data-en="Home" data-fr="Accueil">الرئيسية</a></li>
+            <li><a href="#services" data-ar="الخدمات" data-en="Services" data-fr="Services">الخدمات</a></li>
+            <li><a href="#skills" data-ar="المهارات" data-en="Skills" data-fr="Compétences">المهارات</a></li>
+            <li><a href="#contact" data-ar="التواصل" data-en="Contact" data-fr="Contact">التواصل</a></li>
+        </ul>
+        <div class="lang-selector">
+            <button class="lang-btn active" onclick="changeLang('ar')">AR</button>
+            <button class="lang-btn" onclick="changeLang('en')">EN</button>
+            <button class="lang-btn" onclick="changeLang('fr')">FR</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-code"></i>
+                <span data-ar="مطور ويب محترف" data-en="Professional Web Developer" data-fr="Développeur Web Professionnel">مطور ويب محترف</span>
+            </div>
+            <h1 data-ar="أنا <span>يوسف</span>، أبني المستقبل الرقمي" data-en="I'm <span>Youcef</span>, Building the Digital Future" data-fr="Je suis <span>Youcef</span>, Je construis l'avenir numérique">أنا <span>يوسف</span>، أبني المستقبل الرقمي</h1>
+            <p data-ar="أقوم بتصميم وتطوير مواقع ويب احترافية وتطبيقات متقدمة بأحدث التقنيات" data-en="I design and develop professional websites and advanced applications with the latest technologies" data-fr="Je conçois et développe des sites web professionnels et des applications avancées avec les dernières technologies">أقوم بتصميم وتطوير مواقع ويب احترافية وتطبيقات متقدمة بأحدث التقنيات</p>
+            <div class="hero-buttons">
+                <a href="https://wa.me/213793491848" target="_blank" class="btn btn-primary">
+                    <i class="fab fa-whatsapp"></i>
+                    <span data-ar="تواصل عبر واتساب" data-en="Contact on WhatsApp" data-fr="Contacter sur WhatsApp">تواصل عبر واتساب</span>
+                </a>
+                <a href="#services" class="btn btn-secondary">
+                    <i class="fas fa-briefcase"></i>
+                    <span data-ar="خدماتي" data-en="My Services" data-fr="Mes Services">خدماتي</span>
+                </a>
+            </div>
+
+            <!-- Code Animation Window -->
+            <div class="code-window">
+                <div class="code-header">
+                    <div class="code-dot red"></div>
+                    <div class="code-dot yellow"></div>
+                    <div class="code-dot green"></div>
+                    <span style="margin-left: 1rem; color: var(--gray); font-size: 0.85rem;">app.js</span>
+                </div>
+                <div class="code-body" id="codeBody">
+                    <div class="code-line">
+                        <span class="line-number">1</span>
+                        <span class="code-content"><span class="code-keyword">const</span> <span class="code-function">createAwesome</span> = () => {</span>
+                    </div>
+                    <div class="code-line">
+                        <span class="line-number">2</span>
+                        <span class="code-content">  <span class="code-keyword">const</span> passion = <span class="code-string">"coding"</span>;</span>
+                    </div>
+                    <div class="code-line">
+                        <span class="line-number">3</span>
+                        <span class="code-content">  <span class="code-keyword">const</span> mission = <span class="code-string">"innovation"</span>;</span>
+                    </div>
+                    <div class="code-line">
+                        <span class="line-number">4</span>
+                        <span class="code-content">  <span class="code-keyword">return</span> passion + mission;</span>
+                    </div>
+                    <div class="code-line">
+                        <span class="line-number">5</span>
+                        <span class="code-content">};</span>
+                    </div>
+                    <div class="code-line">
+                        <span class="line-number">6</span>
+                        <span class="code-content"><span class="code-comment">// Let's build something amazing!</span><span class="cursor"></span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="section-title fade-in">
+            <h2 data-ar="خدماتي" data-en="My Services" data-fr="Mes Services">خدماتي</h2>
+            <p data-ar="أقدم حلولاً تقنية متكاملة لتطوير حضورك الرقمي" data-en="I provide comprehensive technical solutions to develop your digital presence" data-fr="Je fournis des solutions techniques complètes pour développer votre présence numérique">أقدم حلولاً تقنية متكاملة لتطوير حضورك الرقمي</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card fade-in">
+                <div class="service-icon">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+                <h3 data-ar="تطوير المواقع" data-en="Web Development" data-fr="Développement Web">تطوير المواقع</h3>
+                <p data-ar="تصميم وتطوير مواقع ويب احترافية متجاوبة مع جميع الأجهزة" data-en="Design and development of professional responsive websites for all devices" data-fr="Conception et développement de sites web professionnels responsifs pour tous les appareils">تصميم وتطوير مواقع ويب احترافية متجاوبة مع جميع الأجهزة</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3 data-ar="تطبيقات الجوال" data-en="Mobile Apps" data-fr="Applications Mobiles">تطبيقات الجوال</h3>
+                <p data-ar="تطوير تطبيقات الهواتف الذكية بأحدث التقنيات" data-en="Development of smartphone applications with the latest technologies" data-fr="Développement d'applications mobiles avec les dernières technologies">تطوير تطبيقات الهواتف الذكية بأحدث التقنيات</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">
+                    <i class="fas fa-paint-brush"></i>
+                </div>
+                <h3 data-ar="تصميم واجهات" data-en="UI/UX Design" data-fr="Design UI/UX">تصميم واجهات</h3>
+                <p data-ar="تصميم واجهات مستخدم جذابة وسهلة الاستخدام" data-en="Design of attractive and user-friendly interfaces" data-fr="Conception d'interfaces attrayantes et faciles à utiliser">تصميم واجهات مستخدم جذابة وسهلة الاستخدام</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">
+                    <i class="fas fa-database"></i>
+                </div>
+                <h3 data-ar="قواعد البيانات" data-en="Database" data-fr="Base de données">قواعد البيانات</h3>
+                <p data-ar="إدارة وتحسين قواعد البيانات لأداء أفضل" data-en="Database management and optimization for better performance" data-fr="Gestion et optimisation des bases de données pour de meilleures performances">إدارة وتحسين قواعد البيانات لأداء أفضل</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <h3 data-ar="تحسين SEO" data-en="SEO Optimization" data-fr="Optimisation SEO">تحسين SEO</h3>
+                <p data-ar="تحسين ظهور موقعك في محركات البحث" data-en="Improve your website's visibility in search engines" data-fr="Améliorer la visibilité de votre site web dans les moteurs de recherche">تحسين ظهور موقعك في محركات البحث</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">
+                    <i class="fas fa-tools"></i>
+                </div>
+                <h3 data-ar="الصيانة والدعم" data-en="Maintenance" data-fr="Maintenance">الصيانة والدعم</h3>
+                <p data-ar="دعم فني مستمر وصيانة دورية لموقعك" data-en="Continuous technical support and periodic maintenance for your site" data-fr="Support technique continu et maintenance périodique pour votre site">دعم فني مستمر وصيانة دورية لموقعك</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills" id="skills">
+        <div class="section-title fade-in">
+            <h2 data-ar="مهاراتي التقنية" data-en="Technical Skills" data-fr="Compétences Techniques">مهاراتي التقنية</h2>
+            <p data-ar="أعمل مع أحدث التقنيات والأدوات" data-en="I work with the latest technologies and tools" data-fr="Je travaille avec les dernières technologies et outils">أعمل مع أحدث التقنيات والأدوات</p>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-item fade-in">
+                <i class="fab fa-html5"></i>
+                <span>HTML5</span>
+            </div>
+            <div class="skill-item fade-in">
+                <i class="fab fa-css3-alt"></i>
+                <span>CSS3</span>
+            </div>
+            <div class="skill-item fade-in">
+                <i class="fab fa-js"></i>
+                <span>JavaScript</span>
+            </div>
+            <div class="skill-item fade-in">
+                <i class="fab fa-react"></i>
+                <span>React</span>
+            </div>
+            <div class="skill-item fade-in">
+                <i class="fab fa-node-js"></i>
+                <span>Node.js</span>
+            </div>
+            <div class="skill-item fade-in">
+                <i class="fab fa-python"></i>
+                <span>Python</span>
+            </div>
+            <div class="skill-item fade-in">
+                <i class="fas fa-database"></i>
+                <span>MongoDB</span>
+            </div>
+            <div class="skill-item fade-in">
+                <i class="fab fa-git-alt"></i>
+                <span>Git</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="section-title fade-in">
+            <h2 data-ar="تواصل معي" data-en="Contact Me" data-fr="Contactez-moi">تواصل معي</h2>
+            <p data-ar="جاهز لتحويل أفكارك إلى واقع رقمي" data-en="Ready to turn your ideas into digital reality" data-fr="Prêt à transformer vos idées en réalité numérique">جاهز لتحويل أفكارك إلى واقع رقمي</p>
+        </div>
+        <div class="contact-grid">
+            <a href="https://wa.me/213793491848" target="_blank" class="contact-card whatsapp fade-in">
+                <div class="contact-icon">
+                    <i class="fab fa-whatsapp"></i>
+                </div>
+                <h3>WhatsApp</h3>
+                <p>0793491848</p>
+            </a>
+            <a href="mailto:youcefus15@gmail.com" class="contact-card email fade-in">
+                <div class="contact-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <h3 data-ar="البريد الإلكتروني" data-en="Email" data-fr="Email">البريد الإلكتروني</h3>
+                <p>youcefus15@gmail.com</p>
+            </a>
+            <a href="tel:0793491848" class="contact-card phone fade-in">
+                <div class="contact-icon">
+                    <i class="fas fa-phone"></i>
+                </div>
+                <h3 data-ar="الهاتف" data-en="Phone" data-fr="Téléphone">الهاتف</h3>
+                <p>0793491848</p>
+            </a>
+            <a href="https://www.instagram.com/youcef__dev" target="_blank" class="contact-card instagram fade-in">
+                <div class="contact-icon">
+                    <i class="fab fa-instagram"></i>
+                </div>
+                <h3>Instagram</h3>
+                <p>@youcef__dev</p>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="logo">US Dev</div>
+            <p class="copyright" data-ar="جميع الحقوق محفوظة © 2025" data-en="All Rights Reserved © 2025" data-fr="Tous droits réservés © 2025">جميع الحقوق محفوظة © 2025</p>
+            <a class="dev-link" onclick="openAdminModal()">
+                <i class="fas fa-code"></i> dev
+            </a>
+        </div>
+    </footer>
+
+    <!-- Admin Modal -->
+    <div class="modal-overlay" id="adminModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 data-ar="لوحة التحكم" data-en="Admin Panel" data-fr="Panneau d'administration">لوحة التحكم</h2>
+                <button class="modal-close" onclick="closeAdminModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <!-- Login Form -->
+            <div id="loginForm">
+                <p style="text-align: center; margin-bottom: 1rem; color: var(--gray);" data-ar="أدخل رمز الدخول" data-en="Enter access code" data-fr="Entrez le code d'accès">أدخل رمز الدخول</p>
+                <input type="password" class="password-input" id="passwordInput" placeholder="•••••••••">
+                <button class="btn btn-primary btn-full" onclick="checkPassword()">
+                    <i class="fas fa-lock"></i>
+                    <span data-ar="دخول" data-en="Login" data-fr="Connexion">دخول</span>
+                </button>
+                <p class="error-msg" id="errorMsg" data-ar="رمز خاطئ!" data-en="Wrong code!" data-fr="Code incorrect!">رمز خاطئ!</p>
+            </div>
+
+            <!-- Dashboard -->
+            <div class="dashboard" id="dashboard">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalVisitors">0</div>
+                        <div class="stat-label" data-ar="إجمالي الزوار" data-en="Total Visitors" data-fr="Visiteurs totaux">إجمالي الزوار</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="todayVisitors">0</div>
+                        <div class="stat-label" data-ar="زوار اليوم" data-en="Today's Visitors" data-fr="Visiteurs d'aujourd'hui">زوار اليوم</div>
+                    </div>
+                </div>
+                
+                <h3 style="margin-bottom: 1rem; font-size: 1.1rem;" data-ar="آخر الزوار" data-en="Recent Visitors" data-fr="Visiteurs récents">آخر الزوار</h3>
+                <div class="visitors-list" id="visitorsList">
+                    <!-- Visitors will be added here -->
+                </div>
+                
+                <button class="clear-btn" onclick="clearVisitors()">
+                    <i class="fas fa-trash"></i>
+                    <span data-ar="مسح السجل" data-en="Clear History" data-fr="Effacer l'historique">مسح السجل</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Language Management
+        let currentLang = 'ar';
+        
+        function changeLang(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            
+            // Update active button
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Update all elements with data attributes
+            document.querySelectorAll('[data-ar]').forEach(el => {
+                if (el.hasAttribute(`data-${lang}`)) {
+                    const text = el.getAttribute(`data-${lang}`);
+                    if (el.tagName === 'INPUT') {
+                        el.placeholder = text;
+                    } else {
+                        el.innerHTML = text;
+                    }
+                }
+            });
+        }
+
+        // Visitor Tracking System
+        const ADMIN_PASSWORD = 'masitaa13';
+        
+        function trackVisitor() {
+            const visitors = JSON.parse(localStorage.getItem('usdev_visitors') || '[]');
+            
+            // Get visitor info
+            const visitor = {
+                id: Date.now(),
+                date: new Date().toLocaleString(currentLang),
+                userAgent: navigator.userAgent,
+                device: getDeviceType(),
+                language: navigator.language,
+                platform: navigator.platform
+            };
+            
+            // Try to get location (approximate)
+            fetch('https://ipapi.co/json/')
+                .then(res => res.json())
+                .then(data => {
+                    visitor.location = `${data.city}, ${data.country_name}`;
+                    visitor.ip = data.ip;
+                    saveVisitor(visitor);
+                })
+                .catch(() => {
+                    visitor.location = 'Unknown';
+                    saveVisitor(visitor);
+                });
+        }
+        
+        function saveVisitor(visitor) {
+            const visitors = JSON.parse(localStorage.getItem('usdev_visitors') || '[]');
+            visitors.unshift(visitor);
+            if (visitors.length > 100) visitors.pop(); // Keep last 100
+            localStorage.setItem('usdev_visitors', JSON.stringify(visitors));
+        }
+        
+        function getDeviceType() {
+            const ua = navigator.userAgent;
+            if (/Mobile|Android|iPhone|iPad|iPod/.test(ua)) return 'Mobile';
+            if (/Tablet|iPad/.test(ua)) return 'Tablet';
+            return 'Desktop';
+        }
+        
+        function getVisitors() {
+            return JSON.parse(localStorage.getItem('usdev_visitors') || '[]');
+        }
+        
+        function clearVisitors() {
+            if (confirm(currentLang === 'ar' ? 'هل أنت متأكد؟' : currentLang === 'en' ? 'Are you sure?' : 'Êtes-vous sûr?')) {
+                localStorage.removeItem('usdev_visitors');
+                updateDashboard();
+            }
+        }
+
+        // Admin Modal
+        function openAdminModal() {
+            document.getElementById('adminModal').classList.add('active');
+            document.getElementById('loginForm').style.display = 'block';
+            document.getElementById('dashboard').classList.remove('active');
+            document.getElementById('passwordInput').value = '';
+            document.getElementById('errorMsg').classList.remove('active');
+        }
+        
+        function closeAdminModal() {
+            document.getElementById('adminModal').classList.remove('active');
+        }
+        
+        function checkPassword() {
+            const input = document.getElementById('passwordInput').value;
+            if (input === ADMIN_PASSWORD) {
+                document.getElementById('loginForm').style.display = 'none';
+                document.getElementById('dashboard').classList.add('active');
+                updateDashboard();
+            } else {
+                document.getElementById('errorMsg').classList.add('active');
+                setTimeout(() => {
+                    document.getElementById('errorMsg').classList.remove('active');
+                }, 2000);
+            }
+        }
+        
+        function updateDashboard() {
+            const visitors = getVisitors();
+            const today = new Date().toDateString();
+            const todayVisitors = visitors.filter(v => new Date(v.id).toDateString() === today);
+            
+            document.getElementById('totalVisitors').textContent = visitors.length;
+            document.getElementById('todayVisitors').textContent = todayVisitors.length;
+            
+            const list = document.getElementById('visitorsList');
+            list.innerHTML = '';
+            
+            visitors.slice(0, 20).forEach(v => {
+                const item = document.createElement('div');
+                item.className = 'visitor-item';
+                item.innerHTML = `
+                    <div class="visitor-info">
+                        <span>${v.date}</span>
+                        <span class="visitor-location">${v.location || 'Unknown'}</span>
+                    </div>
+                    <span class="visitor-device">${v.device}</span>
+                `;
+                list.appendChild(item);
+            });
+            
+            if (visitors.length === 0) {
+                list.innerHTML = `<p style="text-align: center; color: var(--gray); padding: 2rem;">${currentLang === 'ar' ? 'لا يوجد زوار بعد' : currentLang === 'en' ? 'No visitors yet' : 'Pas encore de visiteurs'}</p>`;
+            }
+        }
+
+        // Code Rain Effect
+        function createCodeRain() {
+            const codeRain = document.getElementById('codeRain');
+            const chars = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
+            let content = '';
+            
+            for (let i = 0; i < 500; i++) {
+                content += chars[Math.floor(Math.random() * chars.length)];
+                if (i % 50 === 0) content += '\n';
+            }
+            
+            codeRain.textContent = content;
+        }
+
+        // Particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+                
+                const colors = ['var(--primary)', 'var(--secondary)', 'var(--accent)'];
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                
+                container.appendChild(particle);
+            }
+        }
+
+        // Scroll Animation
+        function observeElements() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        }
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Enter key for password
+        document.getElementById('passwordInput')?.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') checkPassword();
+        });
+
+        // Close modal on outside click
+        document.getElementById('adminModal')?.addEventListener('click', function(e) {
+            if (e.target === this) closeAdminModal();
+        });
+
+        // Initialize
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 1000);
+            
+            trackVisitor();
+            createCodeRain();
+            createParticles();
+            observeElements();
+        });
+
+        // Update code typing effect
+        setInterval(() => {
+            const cursor = document.querySelector('.cursor');
+            if (cursor) {
+                cursor.style.opacity = cursor.style.opacity === '0' ? '1' : '0';
+            }
+        }, 500);
+    </script>
+</body>
+</html>
